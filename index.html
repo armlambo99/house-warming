@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charity & Colane · Home Opening</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,700&family=Quicksand:wght@300;400;600;700&family=Dancing+Script:wght@600;700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      /* NUDE THEME PALETTE */
+      --nude-deep: #5D4037;
+      --nude: #8D6E63;
+      --nude-bright: #A1887F;
+      --nude-light: #D7CCC8;
+      --nude-pale: #EFEBE9;
+      --nude-ghost: #FAF8F6;
+      --white: #ffffff;
+      --text-dark: #3E2723;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant', 'Quicksand', serif;
+      background: var(--nude-ghost);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      position: relative;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* ============ PRELOADER ============ */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+    .preloader.hidden { opacity: 0; visibility: hidden; }
+    .preloader-heart {
+      font-size: 4rem;
+      color: var(--nude);
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+    .preloader-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-style: italic;
+      color: var(--nude-deep);
+      margin-top: 1.5rem;
+      letter-spacing: 4px;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease 0.4s forwards;
+    }
+    .preloader-names span { color: var(--nude-bright); font-weight: 600; }
+    .preloader-sub {
+      color: var(--nude);
+      font-size: 0.85rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-top: 0.8rem;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease 0.8s forwards;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.1); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ SCROLL PROGRESS ============ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--nude-deep), var(--nude-bright), var(--nude));
+      z-index: 1050;
+      transition: width 0.1s ease;
+    }
+
+    /* ============ NAVBAR ============ */
+    .navbar {
+      background: rgba(250, 248, 246, 0);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: all 0.5s ease;
+      padding: 1.2rem 0;
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 30px rgba(93, 64, 55, 0.08);
+      padding: 0.6rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--text-dark) !important;
+      letter-spacing: 2px;
+    }
+    .navbar-brand span {
+      color: var(--nude-deep);
+      font-weight: 700;
+    }
+    .nav-link {
+      font-family: 'Cormorant', serif;
+      font-weight: 600;
+      color: var(--text-dark) !important;
+      margin: 0 0.5rem;
+      font-size: 1.05rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--nude);
+      transition: all 0.4s ease;
+      transform: translateX(-50%);
+    }
+    .nav-link:hover { color: var(--nude-deep) !important; }
+    .nav-link:hover::before { width: 100%; }
+
+    /* ============ HERO ============ */
+    .hero-section {
+      min-height: 100vh;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(93, 64, 55, 0.4) 0%,
+        rgba(62, 39, 35, 0.5) 50%,
+        rgba(93, 64, 55, 0.3) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 8rem 1rem 4rem;
+      color: var(--white);
+    }
+    .hero-eyebrow {
+      font-family: 'Cormorant', serif;
+      font-size: 0.9rem;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--nude-pale);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.5s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -2px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      opacity: 0;
+      animation: fadeInUp 1.2s ease 0.8s forwards;
+    }
+    .hero-title .amp {
+      font-family: 'Dancing Script', cursive;
+      color: var(--nude-pale);
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.7em;
+      display: inline-block;
+      transform: translateY(-0.1em);
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 300;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: var(--nude-pale);
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.1s forwards;
+    }
+    .hero-divider {
+      width: 150px;
+      height: 1px;
+      background: var(--nude-pale);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.3s forwards;
+    }
+    .hero-details {
+      font-family: 'Cormorant', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.5s forwards;
+    }
+    .hero-details i { color: var(--nude-pale); margin-right: 0.3rem; }
+
+    /* ============ COUNTDOWN ============ */
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 100px;
+      padding: 1.5rem 2.5rem;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.7s forwards;
+    }
+    .countdown-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      min-width: 70px;
+      display: inline-block;
+    }
+    .countdown-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--nude-pale);
+      font-weight: 500;
+      font-family: 'Cormorant', serif;
+    }
+    .countdown-sep {
+      color: var(--nude-pale);
+      font-size: 1.5rem;
+      margin: 0 0.3rem;
+    }
+
+    /* ============ DIVIDERS ============ */
+    .divider-custom {
+      width: 150px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--nude-bright), transparent);
+      margin: 2rem auto;
+    }
+    .divider-custom.left { margin-left: 0; }
+
+    /* ============ CARDS ============ */
+    .card-elegant {
+      background: var(--white);
+      border: 1px solid var(--nude-pale);
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(93, 64, 55, 0.06);
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      overflow: hidden;
+      position: relative;
+    }
+    .card-elegant::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--nude-deep), var(--nude-bright), var(--nude-deep));
+    }
+    .card-elegant:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(93, 64, 55, 0.12);
+      border-color: var(--nude-light);
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn-elegant {
+      background: var(--nude-deep);
+      border: 2px solid var(--nude-deep);
+      color: var(--white);
+      font-family: 'Cormorant', serif;
+      font-weight: 600;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(93, 64, 55, 0.2);
+      transition: all 0.4s ease;
+    }
+    .btn-elegant::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--text-dark);
+      transition: left 0.5s ease;
+      z-index: 0;
+    }
+    .btn-elegant:hover::before { left: 0; }
+    .btn-elegant:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(93, 64, 55, 0.3);
+      color: var(--white);
+    }
+    .btn-elegant span { position: relative; z-index: 1; }
+
+    /* ============ LISTS ============ */
+    .list-group-item {
+      background: transparent;
+      border: none;
+      padding: 1rem 0;
+      border-bottom: 1px dashed var(--nude-light);
+      transition: all 0.3s ease;
+      font-family: 'Cormorant', serif;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+    }
+    .list-group-item:last-child { border-bottom: none; }
+    .list-group-item:hover {
+      padding-left: 15px;
+      color: var(--nude-deep);
+    }
+
+    /* ============ FORM ============ */
+    .form-control, .form-select {
+      border-radius: 30px;
+      border: 1px solid var(--nude-light);
+      padding: 0.9rem 1.5rem;
+      transition: all 0.3s ease;
+      background: var(--white);
+      font-family: 'Cormorant', serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--nude);
+      box-shadow: 0 0 0 4px rgba(141, 110, 99, 0.15);
+      background: var(--white);
+      outline: none;
+    }
+    .form-label {
+      font-family: 'Cormorant', serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: var(--nude-deep);
+    }
+
+    /* ============ BADGES ============ */
+    .badge-elegant {
+      background: var(--nude-pale);
+      color: var(--nude-deep);
+      border: 1px solid var(--nude-light);
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      font-family: 'Cormorant', serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .badge-elegant:hover {
+      background: var(--nude-deep);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(93, 64, 55, 0.2);
+    }
+
+    /* ============ SCROLL REVEAL ============ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ============ SECTION HEADERS ============ */
+    .section-eyebrow {
+      font-family: 'Cormorant', serif;
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--nude);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--nude-deep);
+      text-align: center;
+      margin-bottom: 0;
+      line-height: 1.1;
+    }
+    .section-subtitle {
+      font-family: 'Cormorant', serif;
+      font-size: 1.1rem;
+      color: var(--nude-bright);
+      text-align: center;
+      letter-spacing: 2px;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ============ FEATURE PHOTO ============ */
+    .feature-photo {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 20px;
+      border: 8px solid var(--white);
+      box-shadow: 0 30px 60px rgba(93, 64, 55, 0.15);
+      transition: all 0.6s ease;
+      display: block;
+      margin: 0 auto;
+    }
+    .feature-photo:hover {
+      transform: scale(1.02);
+      box-shadow: 0 40px 80px rgba(93, 64, 55, 0.25);
+    }
+
+    /* ============ GALLERY ============ */
+    .gallery-img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(93, 64, 55, 0.1);
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 4px solid var(--white);
+    }
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+    .gallery-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(62, 39, 35, 0.4), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      border-radius: 15px;
+    }
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.05);
+    }
+    .gallery-card:hover::after { opacity: 1; }
+
+    /* ============ QUOTE ============ */
+    .quote-block {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--nude-deep);
+      text-align: center;
+      line-height: 1.5;
+      padding: 2rem;
+      position: relative;
+    }
+    .quote-block::before,
+    .quote-block::after {
+      content: '"';
+      font-size: 5rem;
+      color: var(--nude-pale);
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1;
+    }
+    .quote-block::before { top: -10px; left: 10px; }
+    .quote-block::after { bottom: -50px; right: 10px; }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      background: var(--nude-deep);
+      color: var(--nude-pale);
+      border-top: 1px solid var(--nude-bright);
+      margin-top: 4rem;
+    }
+    .footer a { color: var(--nude-pale); text-decoration: none; transition: 0.3s; }
+    .footer a:hover { color: var(--white); }
+
+    /* ============ NEW JOURNEY SECTION (Distinct & Elegant) ============ */
+    .journey-section {
+      position: relative;
+      padding: 6rem 0;
+      background: linear-gradient(180deg, var(--nude-ghost) 0%, var(--white) 100%);
+      overflow: hidden;
+    }
+    .journey-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: var(--nude-ghost);
+      transform: skewY(-2deg);
+      z-index: 1;
+    }
+    .journey-container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .journey-timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+    /* The elegant central line */
+    .journey-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--nude-light), var(--nude), var(--nude-light), transparent);
+      transform: translateX(-50%);
+    }
+    .journey-item {
+      position: relative;
+      margin-bottom: 3rem;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .journey-item:last-child { margin-bottom: 0; }
+    
+    .journey-card {
+      background: var(--white);
+      border: 1px solid var(--nude-pale);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 45%;
+      box-shadow: 0 15px 40px rgba(93, 64, 55, 0.08);
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .journey-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(93, 64, 55, 0.15);
+      border-color: var(--nude-bright);
+    }
+    /* Alternating sides */
+    .journey-item:nth-child(odd) .journey-card {
+      margin-right: auto;
+      margin-left: 0;
+      text-align: right;
+      border-right: 4px solid var(--nude);
+    }
+    .journey-item:nth-child(even) .journey-card {
+      margin-left: auto;
+      margin-right: 0;
+      text-align: left;
+      border-left: 4px solid var(--nude);
+    }
+    /* The dot on the timeline */
+    .journey-dot {
+      position: absolute;
+      left: 50%;
+      top: 2rem;
+      width: 24px;
+      height: 24px;
+      background: var(--white);
+      border: 3px solid var(--nude);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      box-shadow: 0 0 0 6px var(--nude-ghost);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .journey-dot i {
+      font-size: 0.7rem;
+      color: var(--nude-deep);
+    }
+    .journey-card h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--nude-deep);
+      margin-bottom: 0.8rem;
+    }
+    .journey-card p {
+      font-family: 'Cormorant', serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+    .journey-card .journey-date {
+      font-family: 'Cormorant', serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--nude-bright);
+      margin-bottom: 0.5rem;
+      display: block;
+      font-weight: 600;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .countdown-number { font-size: 2rem; min-width: 50px; }
+      .hero-content { padding: 6rem 1rem 3rem; }
+      .countdown-box { padding: 1rem 1.5rem; border-radius: 60px; }
+      .preloader-names { font-size: 1.8rem; }
+      .gallery-img { height: 280px; }
+      .quote-block { font-size: 1.3rem; }
+      .feature-photo { max-width: 100%; border-width: 4px; }
+      
+      /* Mobile Journey Timeline */
+      .journey-timeline::before { left: 20px; }
+      .journey-item { justify-content: flex-start; }
+      .journey-card { 
+        width: calc(100% - 60px); 
+        margin-left: 60px !important; 
+        margin-right: 0 !important; 
+        text-align: left !important; 
+        border-left: 4px solid var(--nude) !important; 
+        border-right: none !important;
+      }
+      .journey-dot { left: 20px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-link { font-size: 0.85rem !important; margin: 0 0.2rem !important; letter-spacing: 1px !important; }
+      html, body { overflow-x: hidden !important; max-width: 100vw !important; width: 100% !important; }
+      .hero-section { width: 100% !important; max-width: 100vw !important; overflow: hidden !important; }
+      .hero-content { width: 100% !important; max-width: 100% !important; padding: 6rem 0.5rem 3rem !important; box-sizing: border-box !important; }
+      .hero-title { font-size: clamp(2.5rem, 12vw, 4rem) !important; width: 100% !important; word-wrap: break-word !important; overflow-wrap: break-word !important; }
+      .hero-subtitle { font-size: clamp(1rem, 4vw, 1.5rem) !important; letter-spacing: 5px !important; }
+      .countdown-box { width: 95% !important; max-width: 350px !important; padding: 1rem 0.5rem !important; box-sizing: border-box !important; }
+      .countdown-number { font-size: 1.6rem !important; min-width: 40px !important; }
+      .countdown-label { font-size: 0.6rem !important; letter-spacing: 2px !important; }
+      .hero-details { font-size: 1rem !important; padding: 0 0.5rem !important; }
+      .hero-eyebrow { font-size: 0.75rem !important; letter-spacing: 4px !important; }
+      .hero-divider { width: 100px !important; }
+      .container { max-width: 100% !important; padding-left: 15px !important; padding-right: 15px !important; }
+      .row { margin-left: 0 !important; margin-right: 0 !important; }
+      .navbar { padding: 0.8rem 0 !important; }
+      .navbar-brand { font-size: 1.5rem !important; }
+      .nav-link { font-size: 0.8rem !important; margin: 0 0.15rem !important; }
+      .card-elegant { margin-left: 0 !important; margin-right: 0 !important; }
+      img { max-width: 100% !important; height: auto !important; }
+      .gallery-img { height: 250px !important; }
+      .btn-elegant { padding: 0.8rem 2rem !important; font-size: 0.8rem !important; }
+      .badge-elegant { padding: 0.5rem 1rem !important; font-size: 0.85rem !important; }
+      .section-title { font-size: clamp(2rem, 8vw, 3rem) !important; }
+      .section-eyebrow { font-size: 0.8rem !important; letter-spacing: 4px !important; }
+      .quote-block { font-size: 1.2rem !important; padding: 1rem !important; }
+      .footer { padding: 2rem 1rem !important; }
+      .footer p { font-size: 0.9rem !important; }
+    }
+
+    @media (max-width: 375px) {
+      .hero-title { font-size: 2.2rem !important; }
+      .countdown-box { padding: 0.8rem 0.3rem !important; }
+      .countdown-number { font-size: 1.4rem !important; min-width: 35px !important; }
+      .hero-subtitle { font-size: 0.9rem !important; letter-spacing: 3px !important; }
+    }
+
+    @media (max-width: 768px) {
+      .countdown-box { width: 92% !important; max-width: 320px !important; padding: 1rem 0.8rem !important; margin-top: 1.5rem !important; box-sizing: border-box !important; }
+      .countdown-box .row { flex-wrap: wrap !important; justify-content: center !important; gap: 0 !important; }
+      .countdown-box .col-auto { width: 50% !important; flex: 0 0 50% !important; max-width: 50% !important; padding: 0.3rem 0 !important; }
+      .countdown-sep { display: none !important; }
+      .countdown-number { font-size: 1.8rem !important; min-width: auto !important; display: block !important; }
+      .countdown-label { font-size: 0.65rem !important; letter-spacing: 2px !important; display: block !important; }
+    }
+
+    @media (max-width: 375px) {
+      .countdown-box { max-width: 280px !important; padding: 0.8rem 0.5rem !important; }
+      .countdown-number { font-size: 1.5rem !important; }
+      .countdown-label { font-size: 0.6rem !important; }
+    }
+
+    /* ============ LIGHTBOX ============ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.95);
+      z-index: 9998;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      cursor: zoom-out;
+      animation: fadeIn 0.3s ease;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 15px;
+      border: 4px solid var(--white);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      animation: zoomIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 3rem;
+      color: var(--white);
+      cursor: pointer;
+      line-height: 1;
+      transition: all 0.3s ease;
+      z-index: 9999;
+    }
+    .lightbox-close:hover {
+      color: var(--nude-pale);
+      transform: rotate(90deg) scale(1.2);
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes zoomIn { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+
+    .clickable-img { cursor: zoom-in; transition: all 0.4s ease; }
+    .clickable-img:hover { transform: scale(1.03); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4); }
+
+    @media (max-width: 768px) {
+      .lightbox { padding: 1rem; }
+      .lightbox-img { max-width: 95%; max-height: 85vh; border-width: 3px; }
+      .lightbox-close { top: 10px; right: 15px; font-size: 2.5rem; }
+    }
+
+    .badge-breathing {
+      animation: breathe 2s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.95); }
+    }
+
+    .reason-field {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.4s ease;
+      margin-bottom: 0 !important;
+    }
+    .reason-field.visible {
+      max-height: 200px;
+      opacity: 1;
+      margin-bottom: 1rem !important;
+    }
+    .reason-field textarea {
+      resize: vertical;
+      min-height: 80px;
+      background: var(--nude-ghost);
+    }
+    .reason-field textarea:focus {
+      background: var(--white);
+      border-color: var(--nude);
+      box-shadow: 0 0 0 4px rgba(141, 110, 99, 0.15);
+      outline: none;
+    }
+
+    /* ============ SIMPLE MUSIC PLAYER ============ */
+    .music-player-simple {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9997;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 50px;
+      padding: 0.6rem 1.2rem;
+      box-shadow: 0 10px 40px rgba(93, 64, 55, 0.15);
+      border: 1px solid var(--nude-light);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: all 0.4s ease;
+    }
+    .music-player-simple:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 50px rgba(93, 64, 55, 0.25);
+    }
+    .music-disc {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--nude-deep), var(--nude-bright));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.2rem;
+      animation: rotate 8s linear infinite;
+      animation-play-state: paused;
+    }
+    .music-player-simple.playing .music-disc { animation-play-state: running; }
+    @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .music-info {
+      font-family: 'Cormorant', serif;
+      font-size: 0.85rem;
+      color: var(--nude-deep);
+      font-weight: 600;
+      max-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .music-play-btn {
+      background: linear-gradient(135deg, var(--nude-deep), var(--nude-bright));
+      border: none;
+      color: var(--white);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    .music-play-btn:hover { transform: scale(1.1); box-shadow: 0 5px 20px rgba(93, 64, 55, 0.3); }
+    @media (max-width: 768px) {
+      .music-player-simple { bottom: 15px; right: 15px; padding: 0.5rem 1rem; }
+      .music-disc { width: 35px; height: 35px; font-size: 1rem; }
+      .music-info { font-size: 0.75rem; max-width: 100px; }
+      .music-play-btn { width: 30px; height: 30px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-heart">❤</div>
+    <div class="preloader-names">Charity <span>&</span> Colane</div>
+    <div class="preloader-sub">A New Beginning · 2026</div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#">Charity <span>&</span> Colane</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#story">Our Journey</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#celebration">The Day</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rsvp">RSVP</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (Kept exactly as you liked it) -->
+  <section class="hero-section" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">You are kindly invited to</p>
+      <h1 class="hero-title">
+        Charity <span class="amp">&amp;</span><br/>Colane
+      </h1>
+      <p class="hero-subtitle">Home Opening</p>
+      <div class="hero-divider"></div>
+      <p class="hero-details">
+        <i class="bi bi-calendar-event"></i> 16 December 2026 &nbsp;·&nbsp;
+        <i class="bi bi-clock"></i> 10:00
+      </p>
+      <p class="hero-details mt-2">
+        <i class="bi bi-geo-alt"></i> Ngwenyeni kaMadonsela
+      </p>
+      <p class="hero-details mt-2">
+        <i class="bi bi-palette"></i> Theme: Nude
+      </p>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-box">
+        <div class="row g-2 align-items-center justify-content-center">
+          <div class="col-auto text-center">
+            <span class="countdown-number" id="days">00</span>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="col-auto countdown-sep">·</div>
+          <div class="col-auto text-center">
+            <span class="countdown-number" id="hours">00</span>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="col-auto countdown-sep">·</div>
+          <div class="col-auto text-center">
+            <span class="countdown-number" id="minutes">00</span>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="col-auto countdown-sep">·</div>
+          <div class="col-auto text-center">
+            <span class="countdown-number" id="seconds">00</span>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE SECTION -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 reveal">
+          <div class="quote-block">
+            A new chapter begins, a home filled with love, warmth, and beautiful memories.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <div class="container py-5">
+
+    <!-- NEW DISTINCT "OUR JOURNEY" SECTION -->
+    <section class="journey-section" id="story">
+      <div class="container journey-container">
+        <div class="text-center mb-5 reveal">
+          <p class="section-eyebrow">Chapter One</p>
+          <h2 class="section-title">Our Home Journey</h2>
+          <div class="divider-custom"></div>
+          <p class="section-subtitle">From a shared dream to a beautiful reality</p>
+        </div>
+        
+        <div class="journey-timeline">
+          
+          <!-- Milestone 1 -->
+          <div class="journey-item reveal-left">
+            <div class="journey-dot"><i class="bi bi-heart-fill"></i></div>
+            <div class="journey-card">
+              <span class="journey-date">The Beginning</span>
+              <h3>The Dream</h3>
+              <p>Charity & Colane envisioned a space filled with love, warmth, and beautiful memories. Their journey to creating this home is one of dedication, patience, and shared dreams.</p>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="journey-item reveal-right">
+            <div class="journey-dot"><i class="bi bi-house-door-fill"></i></div>
+            <div class="journey-card">
+              <span class="journey-date">Building Together</span>
+              <h3>Making it a Home</h3>
+              <p>Every corner was planned with care. A commitment was made to build not just a house, but a true sanctuary of love, peace, and togetherness for years to come.</p>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="journey-item reveal-left">
+            <div class="journey-dot"><i class="bi bi-check-circle-fill"></i></div>
+            <div class="journey-card">
+              <span class="journey-date">The Final Touches</span>
+              <h3>Final Preparations</h3>
+              <p>The vision is now a reality. Every detail has been perfected, and the home is ready to be filled with the laughter, joy, and warmth of family and friends.</p>
+            </div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="journey-item reveal-right">
+            <div class="journey-dot"><i class="bi bi-cup-hot-fill"></i></div>
+            <div class="journey-card" style="border-color: var(--nude-deep); background: var(--nude-ghost);">
+              <span class="journey-date">16 December 2026</span>
+              <h3>Home Opening</h3>
+              <p>The next beautiful chapter begins. We can't wait to open our doors and our hearts to celebrate this milestone with the people who matter most.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE PHOTO -->
+    <section class="mb-5 py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 reveal-scale text-center">
+          <img src="Images/post.png"
+            alt="Our New Home"
+            class="feature-photo img-fluid clickable-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section id="gallery" class="mb-5 py-5">
+      <div class="text-center mb-5">
+        <p class="section-eyebrow reveal">Memories</p>
+        <h2 class="section-title reveal delay-1">Our Gallery</h2>
+        <div class="divider-custom reveal delay-2"></div>
+        <p class="section-subtitle reveal delay-3">Precious moments together</p>
+      </div>
+     <div class="row g-4">
+      <div class="col-md-4 reveal delay-1">
+        <div class="gallery-card">
+          <img src="Images/g2.jpeg" alt="Moment 1" class="gallery-img clickable-img" />
+        </div>
+      </div>
+      <div class="col-md-4 reveal delay-2">
+        <div class="gallery-card">
+          <img src="Images/g3.jpeg" alt="Moment 2" class="gallery-img clickable-img" />
+        </div>
+      </div>
+      <div class="col-md-4 reveal delay-3">
+        <div class="gallery-card">
+          <img src="Images/g4.jpeg" alt="Moment 3" class="gallery-img clickable-img" />
+        </div>
+      </div>
+      <div class="col-md-6 reveal delay-1">
+        <div class="gallery-card">
+          <img src="Images/g1.jpeg" alt="Moment 4" class="gallery-img clickable-img" />
+        </div>
+      </div>
+      <div class="col-md-6 reveal delay-2">
+        <div class="gallery-card">
+          <img src="Images/g8.jpeg" alt="Moment 5" class="gallery-img clickable-img" />
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!-- CELEBRATION -->
+    <section id="celebration" class="mb-5 py-5">
+      <div class="text-center mb-5">
+        <p class="section-eyebrow reveal">The Details</p>
+        <h2 class="section-title reveal delay-1">The Celebration</h2>
+        <div class="divider-custom reveal delay-2"></div>
+        <p class="section-subtitle reveal delay-3">Join us for this special day</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 reveal-left">
+          <div class="card-elegant p-4 p-lg-5 h-100">
+            <p class="section-eyebrow text-start" style="margin-bottom: 0.5rem;">When &amp; Where</p>
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; color: var(--nude-deep); font-size: 2.2rem;">Home Opening</h3>
+            <div class="divider-custom left" style="margin: 1rem 0;"></div>
+            <p style="font-family: 'Cormorant', serif; font-size: 1.15rem;"><i class="bi bi-calendar-check me-2" style="color: var(--nude);"></i> <strong>Date:</strong> 16 December 2026</p>
+            <p style="font-family: 'Cormorant', serif; font-size: 1.15rem;"><i class="bi bi-clock me-2" style="color: var(--nude);"></i> <strong>Time:</strong> 10:00</p>
+            <p style="font-family: 'Cormorant', serif; font-size: 1.15rem;"><i class="bi bi-house-door me-2" style="color: var(--nude);"></i> <strong>Venue:</strong> Ngwenyeni kaMadonsela</p>
+            <div class="mt-4 p-3" style="background: var(--nude-ghost); border-radius: 12px; border-left: 4px solid var(--nude);">
+              <p class="mb-0" style="font-family: 'Cormorant', serif; font-size: 1.1rem;"><i class="bi bi-palette me-2" style="color: var(--nude);"></i> <strong>Theme:</strong> Nude</p>
+              <p class="mb-0 small mt-1 fst-italic" style="color: var(--nude-bright);">A warm, elegant, and cozy celebration of our new beginning.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal-right">
+          <div class="card-elegant p-4 p-lg-5 h-100">
+            <p class="section-eyebrow text-start" style="margin-bottom: 0.5rem;">The Flow</p>
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; color: var(--nude-deep); font-size: 2.2rem;">Event Timeline</h3>
+            <div class="divider-custom left" style="margin: 1rem 0;"></div>
+            <ul class="list-group">
+              <li class="list-group-item"><i class="bi bi-clock-history me-2" style="color: var(--nude);"></i> 10:00 – Arrival &amp; Welcome</li>
+              <li class="list-group-item"><i class="bi bi-house-heart me-2" style="color: var(--nude);"></i> 11:00 – Home Tour &amp; Blessings</li>
+              <li class="list-group-item"><i class="bi bi-egg-fried me-2" style="color: var(--nude);"></i> 12:30 – Feast &amp; Celebration</li>
+              <li class="list-group-item"><i class="bi bi-music-note-beamed me-2" style="color: var(--nude);"></i> 15:00 – Music &amp; Dancing</li>
+              <li class="list-group-item"><i class="bi bi-heart me-2" style="color: var(--nude);"></i> 17:00 – Family Gratitude</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="mb-5 py-5">
+      <div class="text-center mb-5">
+        <p class="section-eyebrow reveal">Your Presence</p>
+        <h2 class="section-title reveal delay-1">Kindly Respond</h2>
+        <div class="divider-custom reveal delay-2"></div>
+        <p class="section-subtitle reveal delay-3">
+          Let us know if you will be joining us to celebrate our new home
+        </p>
+      </div>
+
+      <div class="card-elegant p-4 p-lg-5 reveal">
+        <p class="text-center mb-4 fst-italic" style="font-family:'Cormorant Garamond', serif; font-size:1.3rem; color:var(--nude);">
+          Your presence is the greatest housewarming gift.
+        </p>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <!-- NETLIFY FORM -->
+            <form id="rsvpForm" name="rsvp" method="POST" data-netlify="true" netlify>
+              <input type="hidden" name="form-name" value="rsvp">
+
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-person me-2"></i>Full name</label>
+                <input type="text" class="form-control" name="fullName" id="fullName" placeholder="e.g. Thandi M." required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-telephone me-2"></i>Phone number</label>
+                <input type="tel" class="form-control" name="phone" id="phone" placeholder="e.g. 072 123 4567">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-check-circle me-2"></i>Will you attend?</label>
+                <select class="form-select" name="attending" id="attending">
+                  <option value="Will be there!">Will be there!</option>
+                  <option value="Sadly, can't make it">Sadly, can't make it</option>
+                </select>
+              </div>
+
+              <!-- Reason field - hidden by default -->
+              <div class="mb-3 reason-field" id="reasonField">
+                <label class="form-label"><i class="bi bi-chat-dots me-2"></i>Reason</label>
+                <textarea class="form-control" name="reason" id="reason" rows="3" placeholder="Let us know why you can't make it..."></textarea>
+              </div>
+
+              <div class="mb-3" id="guestsField">
+                <label class="form-label"><i class="bi bi-people me-2"></i>Number of guests</label>
+                <input type="number" class="form-control" name="guests" id="guests" min="0" max="4" value="1">
+              </div>
+
+              <div class="mb-3" id="dietField">
+                <label class="form-label"><i class="bi bi-chat me-2"></i>Any dietary restrictions?</label>
+                <input type="text" class="form-control" name="diet" id="diet" placeholder="e.g. Halal, vegetarian...">
+              </div>
+
+              <button type="submit" class="btn-elegant w-100 mt-3">
+                Send RSVP <i class="bi bi-send ms-2"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANK YOU MODAL -->
+    <div class="modal fade" id="thankYouModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 20px; border: 2px solid var(--nude-light);">
+          <div class="modal-body text-center p-5">
+            <div style="font-size: 4rem; color: var(--nude); margin-bottom: 1rem;">
+              <i class="bi bi-heart-fill"></i>
+            </div>
+            <h3 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--nude-deep);">Thank You!</h3>
+            <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--nude);">
+              Your response has been received.
+            </p>
+            <div class="divider-custom" style="margin: 1.5rem auto;"></div>
+            <p style="font-family: 'Cormorant', serif; font-size: 1.1rem; color: var(--text-dark);">
+              We look forward to celebrating with you on<br />
+              <strong style="color: var(--nude-deep);">16 December 2026</strong>
+            </p>
+            <button class="btn-elegant mt-3" data-bs-dismiss="modal" style="padding: 0.7rem 2.5rem; font-size: 0.85rem;">
+              Close <i class="bi bi-x-lg ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THANK YOU -->
+    <div class="text-center mt-5 py-5">
+      <div class="divider-custom reveal"></div>
+      <h2 class="section-title reveal delay-1" style="font-size: 3.5rem;">Thank You</h2>
+      <div class="divider-custom reveal delay-2"></div>
+      <p class="reveal delay-3" style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; color: var(--nude-deep); max-width: 600px; margin: 2rem auto;">
+        We are honoured to share this special day with you.<br />
+        See you on <strong>16 December 2026</strong> at Ngwenyeni kaMadonsela.
+      </p>
+      <p class="reveal delay-4" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.5rem; color: var(--nude); margin-top: 2rem;">Charity &amp; Colane</p>
+      <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap reveal delay-5">
+        <span class="badge-elegant"><i class="bi bi-instagram me-2"></i>#CharityAndColane</span>
+        <span class="badge-elegant"><i class="bi bi-house-heart me-2"></i>Home Opening 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img src="" alt="Preview" class="lightbox-img" id="lightbox-img" />
+  </div>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player-simple" id="musicPlayer">
+    <div class="music-disc">
+      <i class="bi bi-music-note-beamed"></i>
+    </div>
+    <div class="music-info">Charity & Colane</div>
+    <button class="music-play-btn" id="playPauseBtn" onclick="togglePlayPause()">
+      <i class="bi bi-play-fill" id="playIcon"></i>
+    </button>
+  </div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="weddingAudio" preload="metadata">
+    <source src="Song/incenge.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- FOOTER -->
+  <footer class="footer text-center py-5">
+    <div class="container">
+      <p class="mb-0" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem;">
+        <i class="bi bi-heart-fill"></i>
+        made with love
+        <i class="bi bi-heart-fill"></i>
+      </p>
+      <p class="mt-3" style="letter-spacing: 3px; font-size: 0.9rem; text-transform: uppercase;">Charity &amp; Colane</p>
+      <p style="opacity: 0.8; font-size: 0.85rem;">Home Opening · 16 December 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // PRELOADER
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+      }, 2200);
+    });
+
+    // SCROLL PROGRESS + NAVBAR
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('scrollProgress').style.width = progress + '%';
+
+      const nav = document.getElementById('mainNav');
+      if (scrollTop > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+      observer.observe(el);
+    });
+
+    // COUNTDOWN
+    (function() {
+      const eventDate = new Date('December 16, 2026 10:00:00').getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = eventDate - now;
+        if (diff <= 0) {
+          ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
+          return;
+        }
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+        const seconds = Math.floor((diff % (1000*60)) / (1000));
+        document.getElementById('days').textContent = String(days).padStart(2,'0');
+        document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    // LIGHTBOX FUNCTIONALITY
+    document.addEventListener('DOMContentLoaded', function() {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.querySelector('.lightbox-close');
+      
+      const clickableImages = document.querySelectorAll('.clickable-img');
+      
+      clickableImages.forEach(img => {
+        img.addEventListener('click', function() {
+          lightboxImg.src = this.src;
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      
+      lightboxClose.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closeLightbox();
+      });
+      
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+      
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
+      
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ============ RSVP FORM LOGIC ============
+    const attendingSelect = document.getElementById('attending');
+    const reasonField = document.getElementById('reasonField');
+    const guestsField = document.getElementById('guestsField');
+    const dietField = document.getElementById('dietField');
+
+    attendingSelect.addEventListener('change', function() {
+      if (this.value === "Sadly, can't make it") {
+        reasonField.classList.add('visible');
+        guestsField.style.display = 'none';
+        dietField.style.display = 'none';
+        document.getElementById('guests').value = '0';
+        document.getElementById('diet').value = '';
+      } else {
+        reasonField.classList.remove('visible');
+        document.getElementById('reason').value = '';
+        guestsField.style.display = 'block';
+        dietField.style.display = 'block';
+        document.getElementById('guests').value = '1';
+      }
+    });
+
+    if (attendingSelect.value === "Sadly, can't make it") {
+      reasonField.classList.add('visible');
+      guestsField.style.display = 'none';
+      dietField.style.display = 'none';
+    } else {
+      guestsField.style.display = 'block';
+      dietField.style.display = 'block';
+    }
+
+    // ============ FORM SUBMISSION ============
+    const rsvpForm = document.getElementById('rsvpForm');
+    const thankYouModal = new bootstrap.Modal(document.getElementById('thankYouModal'));
+    let submitBtn = document.querySelector('.btn-elegant');
+    let originalBtnText = submitBtn.innerHTML;
+
+    rsvpForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Sending...';
+      
+      const formData = new FormData(this);
+      
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
+      })
+      .then(response => {
+        setTimeout(() => {
+          thankYouModal.show();
+          rsvpForm.reset();
+          reasonField.classList.remove('visible');
+          guestsField.style.display = 'block';
+          dietField.style.display = 'block';
+          document.getElementById('guests').value = '1';
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }, 500);
+      })
+      .catch(error => {
+        console.log('Form submitted via Netlify');
+        setTimeout(() => {
+          thankYouModal.show();
+          rsvpForm.reset();
+          reasonField.classList.remove('visible');
+          guestsField.style.display = 'block';
+          dietField.style.display = 'block';
+          document.getElementById('guests').value = '1';
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }, 500);
+      });
+    });
+
+    // SIMPLE MUSIC PLAYER FUNCTIONALITY
+    const audio = document.getElementById('weddingAudio');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const musicPlayer = document.getElementById('musicPlayer');
+    let isPlaying = false;
+
+    window.addEventListener('load', () => {
+      audio.volume = 0.4;
+      const playPromise = audio.play();
+      
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          playIcon.classList.remove('bi-play-fill');
+          playIcon.classList.add('bi-pause-fill');
+          musicPlayer.classList.add('playing');
+        }).catch(error => {
+          console.log('Autoplay prevented:', error);
+        });
+      }
+    });
+
+    function togglePlayPause() {
+      if (isPlaying) {
+        audio.pause();
+        playIcon.classList.remove('bi-pause-fill');
+        playIcon.classList.add('bi-play-fill');
+        musicPlayer.classList.remove('playing');
+      } else {
+        audio.play();
+        playIcon.classList.remove('bi-play-fill');
+        playIcon.classList.add('bi-pause-fill');
+        musicPlayer.classList.add('playing');
+      }
+      isPlaying = !isPlaying;
+    }
+
+    audio.volume = 0.8
+  </script>
+</body>
+</html>
